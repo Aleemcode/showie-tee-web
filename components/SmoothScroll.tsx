@@ -5,6 +5,7 @@ export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({ lerp: 0.1 });
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     let id = 0;
     const raf = (t: number) => { lenis.raf(t); id = requestAnimationFrame(raf); };
     id = requestAnimationFrame(raf);
@@ -15,7 +16,7 @@ export default function SmoothScroll() {
       if (el) { e.preventDefault(); lenis.scrollTo(el as HTMLElement, { offset: -70 }); }
     };
     document.addEventListener('click', onClick);
-    return () => { cancelAnimationFrame(id); lenis.destroy(); document.removeEventListener('click', onClick); };
+    return () => { cancelAnimationFrame(id); lenis.destroy(); delete (window as unknown as { __lenis?: Lenis }).__lenis; document.removeEventListener('click', onClick); };
   }, []);
   return null;
 }

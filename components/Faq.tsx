@@ -13,13 +13,13 @@ const F = [
   { q: 'What happens after handover?', a: 'You receive your documents, warranties and a snag list closed out in writing. If you want, we stay on with planned maintenance and facility management.' },
 ];
 
-export default function Faq() {
+export default function Faq({ num = '06' }: { num?: string }) {
   const [o, setO] = useState(0);
   return (
     <section id="faq" className="py-[clamp(80px,10vw,160px)]">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr]">
         <div>
-          <Reveal><span className="chip"><b>06</b>Anything else?</span></Reveal>
+          <Reveal><span className="chip">{num ? <b>{num}</b> : <span className="ml-2 h-2 w-2 rounded-full bg-lime" />}Anything else?</span></Reveal>
           <h2 className="display mt-8 text-[clamp(40px,4.6vw,72px)] text-teal"><RiseText text="Straight answers." /></h2>
         </div>
         <div className="border-t border-stone">

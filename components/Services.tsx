@@ -15,7 +15,8 @@ export const SERVICES = [
 
 export default function Services() {
   const [open, setOpen] = useState(0);
-  const s = SERVICES[open];
+  const [shown, setShown] = useState(0);
+  const s = SERVICES[shown];
   return (
     <section id="services" className="py-[clamp(80px,10vw,160px)]">
       <div className="wrap">
@@ -43,7 +44,7 @@ export default function Services() {
               const on = i === open;
               return (
                 <div key={x.n} className="border-b border-stone">
-                  <button onClick={() => setOpen(on ? -1 : i)} className="group flex w-full items-center gap-5 py-6 text-left" aria-expanded={on}>
+                  <button onClick={() => { setOpen(on ? -1 : i); setShown(i); }} className="group flex w-full items-center gap-5 py-6 text-left" aria-expanded={on}>
                     <span className="kicker w-8 text-steel">{x.n}</span>
                     <span className={`flex-1 font-sora text-[clamp(22px,2.3vw,34px)] font-[600] tracking-[-0.02em] transition-colors ${on ? 'text-teal' : 'text-steel group-hover:text-teal'}`}>{x.t}</span>
                     <span className={`grid h-8 w-8 place-items-center rounded-full transition-colors ${on ? 'bg-lime text-teal' : 'border border-stone text-teal'}`}>{on ? <Minus size={15} /> : <Plus size={15} />}</span>

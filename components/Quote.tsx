@@ -12,7 +12,7 @@ const Q = [
   { k: 'budget', q: 'Rough budget?', o: ['Under ₦25m', '₦25m – ₦100m', '₦100m – ₦500m', 'Over ₦500m', 'Not sure yet'] },
 ];
 
-export default function Quote() {
+export default function Quote({ num = '05' }: { num?: string }) {
   const [step, setStep] = useState(0);
   const [a, setA] = useState<Record<string, string>>({});
   const [c, setC] = useState({ name: '', phone: '', location: '', note: '' });
@@ -29,7 +29,7 @@ export default function Quote() {
       <EmblemOutline size="min(60vw,760px)" stroke="#0b6a6e" className="pointer-events-none absolute -left-[12vw] bottom-[-12vw]" />
       <div className="wrap relative grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-start">
         <div>
-          <Reveal><span className="chip"><b>05</b>What will it cost?</span></Reveal>
+          <Reveal><span className="chip">{num ? <b>{num}</b> : <span className="ml-2 h-2 w-2 rounded-full bg-lime" />}What will it cost?</span></Reveal>
           <h2 className="display mt-8 text-[clamp(44px,6.2vw,96px)]"><RiseText text="Get a price" /><br /><span className="text-lime"><RiseText text="in 24 hours." delay={0.15} /></span></h2>
           <Reveal delay={0.2}><p className="mt-6 max-w-[420px] text-[17px] leading-relaxed text-[#c9dbd8]">Four quick questions. A real person reads every request and replies with a budget range by the next working day.</p></Reveal>
           <div className="mt-12 grid max-w-[520px] grid-cols-2 gap-6 border-t border-[#1d5e61] pt-6">

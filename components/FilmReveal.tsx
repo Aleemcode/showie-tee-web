@@ -8,13 +8,13 @@ export default function FilmReveal() {
   const r = useReducedMotion();
   const [open, setOpen] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const inset = useTransform(scrollYProgress, [0, 0.55], r ? ['0%', '0%'] : ['9%', '0%']);
-  const radius = useTransform(scrollYProgress, [0, 0.55], r ? [0, 0] : [28, 0]);
+  const inset = useTransform(scrollYProgress, [0, 0.6], r ? ['0%', '0%'] : ['6%', '0%']);
+  const radius = useTransform(scrollYProgress, [0, 0.6], r ? [0, 0] : [28, 0]);
   const clip = useTransform([inset, radius] as never, ([i, rad]: [string, number]) => `inset(${i} ${i} ${i} ${i} round ${rad}px)`);
-  const textY = useTransform(scrollYProgress, [0.25, 0.7], ['40px', '0px']);
-  const textO = useTransform(scrollYProgress, [0.25, 0.6], [0, 1]);
+  const textY = useTransform(scrollYProgress, [0, 0.4], ['24px', '0px']);
+  const textO = useTransform(scrollYProgress, [0, 0.3], [0.35, 1]);
   return (
-    <section ref={ref} className="relative h-[220vh] bg-conc" aria-label="Brand film">
+    <section ref={ref} className="relative h-[160vh] bg-conc" aria-label="Brand film">
       <div className="sticky top-0 h-screen overflow-hidden">
         <motion.div className="absolute inset-0 bg-deep" style={{ clipPath: clip }}>
           <video className="absolute inset-0 h-full w-full object-cover" src="/media/hero-loop.mp4" poster="/media/hero-poster.jpg" autoPlay muted loop playsInline />
