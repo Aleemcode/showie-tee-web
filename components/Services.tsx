@@ -10,7 +10,7 @@ export const SERVICES = [
   { n: '03', t: 'Civil & infrastructure works', lead: 'Roads, drainage and the services underneath.', d: 'Estate and access roads, interlock paving, culverts and drainage, perimeter fencing, water supply and other public utilities.', tags: ['Roads', 'Drainage', 'Bridges', 'Utilities'], img: '/media/civil.jpg', label: 'Civil' },
   { n: '04', t: 'Renovation & interior fit-out', lead: 'Modernise what you have, properly.', d: 'Remodels, extensions and complete interiors for homes, offices and shops, including interior design, decoration and furnishing.', tags: ['Remodels', 'Extensions', 'Interior design', 'Furnishing'], img: '/media/interior.jpg', label: 'Renovate' },
   { n: '05', t: 'Property development', lead: 'Land to lettable, with one partner.', d: 'Site acquisition support, development planning and delivery, with estate agency services to sell or let the finished property.', tags: ['Development', 'Estate agency', 'Turnkey sales'], img: '/media/land.jpg', label: 'Develop' },
-  { n: '06', t: 'Project & facility management', lead: 'Supervised on site, looked after long after.', d: 'Independent supervision, quality and safety walk-throughs, scheduling and reporting, plus planned maintenance after handover.', tags: ['Supervision', 'QA & safety', 'Maintenance'], img: '/media/management.jpg', label: 'Manage' },
+  { n: '06', t: 'Project & facility management', lead: 'Supervised on site, looked after long after.', d: 'Independent supervision, quality and safety walk-throughs, scheduling and reporting, plus planned maintenance after handover.', tags: ['Supervision', 'QA & safety', 'Maintenance'], img: '/media/supervision.jpg', label: 'Manage' },
 ];
 
 export default function Services() {

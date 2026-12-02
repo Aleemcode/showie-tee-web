@@ -7,8 +7,8 @@ import { Reveal } from '../Reveal';
 const STEPS = [
   { t: 'Survey', when: 'Week 1', d: 'We start on site: soil, access, drawings, approvals and what success looks like for you.', out: 'Site report and brief', img: '/media/land.jpg' },
   { t: 'Plan & price', when: 'Weeks 2–3', d: 'Scope, programme and budget fixed in one plan, with risks priced and owned before work begins.', out: 'Fixed scope and programme', img: '/media/frame.jpg' },
-  { t: 'Build & report', when: 'Every fortnight', d: 'One accountable team runs the work and sends you a written report with photos, progress and spend.', out: 'Fortnightly progress reports', img: '/media/management.jpg' },
-  { t: 'Hand over & maintain', when: 'Handover', d: 'A snag-free handover with documents and warranties, then planned maintenance if you want us to stay.', out: 'Keys, manuals and aftercare', img: '/media/handover.jpg' },
+  { t: 'Build & report', when: 'Every fortnight', d: 'One accountable team runs the work and sends you a written report with photos, progress and spend.', out: 'Fortnightly progress reports', img: '/media/supervision.jpg' },
+  { t: 'Hand over & maintain', when: 'Handover', d: 'A snag-free handover with documents and warranties, then planned maintenance if you want us to stay.', out: 'Keys, manuals and aftercare', img: '/media/keys.jpg' },
 ];
 
 export default function ProcessB() {

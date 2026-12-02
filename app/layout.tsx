@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: 'Showie-Tee | Building, civil and government projects in Nigeria',
   description: 'Showie-Tee Global Services Limited (RC 1865472), based in Osogbo, Osun State, builds homes, offices, roads and public facilities across Nigeria for private clients and federal, state and local government. Built right. Delivered ready.',
   icons: { icon: '/brand/emblem-lime.svg' },
-  openGraph: { title: 'Showie-Tee: Built right. Delivered ready.', images: ['/media/handover.jpg'] },
+  openGraph: { title: 'Showie-Tee: Built right. Delivered ready.', images: ['/media/government.jpg'] },
 };
 export const viewport: Viewport = { themeColor: '#024548' };
 
@@ -30,7 +30,7 @@ const ORG = {
   alternateName: SITE.name,
   url: SITE.url,
   logo: `${SITE.url}/brand/primary.svg`,
-  image: `${SITE.url}/media/handover.jpg`,
+  image: `${SITE.url}/media/government.jpg`,
   telephone: SITE.tel,
   email: SITE.email,
   identifier: { '@type': 'PropertyValue', propertyID: 'CAC RC', value: SITE.rc },
