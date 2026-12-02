@@ -21,8 +21,9 @@ export default function Footer() {
           <div className="kicker text-[#7fa5a1]">Contact</div>
           <div className="mt-4 space-y-2 text-[15px] text-[#d7e6e3]">
             <div>{SITE.address}</div>
-            <a className="block" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>
-            <a className="block" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <div className="text-[#9fb9b6]">RC {SITE.rc}</div>
+            <a className="block" href={`tel:${SITE.tel}`}>{SITE.phone}</a>
+            <a className="block" href={`mailto:${SITE.email}`}>{SITE.email.split('@')[0]}<wbr />@{SITE.email.split('@')[1]}</a>
             <a className="block text-lime" href="#quote">Request a quote →</a>
           </div>
         </div>
@@ -31,7 +32,7 @@ export default function Footer() {
         <div className="display mt-16 whitespace-nowrap text-[clamp(64px,15.5vw,236px)] leading-[0.85] pb-[0.18em] text-white">Built right<span className="text-lime">.</span></div>
       </motion.div>
       <div className="wrap kicker flex flex-wrap justify-between gap-4 border-t border-[#123f41] py-6 text-[#7fa5a1]">
-        <span>© {new Date().getFullYear()} {SITE.legal}. Registered in Nigeria.</span>
+        <span>© {new Date().getFullYear()} {SITE.legal}. RC {SITE.rc}. Registered in Nigeria.</span>
         <span>Built right. Delivered ready.</span>
       </div>
     </footer>

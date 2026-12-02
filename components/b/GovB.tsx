@@ -8,7 +8,7 @@ const TIERS = [
   { i: MapPinned, t: 'Local government', d: 'Markets, feeder roads, culverts, boreholes and community buildings for councils.' },
 ];
 const CHECKS = [
-  { i: FileText, t: 'CAC-registered', d: 'Corporate documents ready for procurement.' },
+  { i: FileText, t: 'CAC-registered', d: 'RC 1865472. Corporate documents ready for procurement.' },
   { i: ClipboardCheck, t: 'Fortnightly reports', d: 'Photos, progress and spend against budget.' },
   { i: ShieldCheck, t: 'Written safety plan', d: 'PPE enforced on every site from day one.' },
   { i: Users, t: 'Local hiring', d: 'Local labour and supply wherever possible.' },

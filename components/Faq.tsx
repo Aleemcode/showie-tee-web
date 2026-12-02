@@ -9,7 +9,7 @@ const F = [
   { q: 'Do you work on government contracts?', a: 'Yes. Public work for federal, state and local government is a core part of what we do: schools, health facilities, public buildings, roads and drainage. We can provide corporate documents for procurement on request.' },
   { q: 'How quickly can you give me a price?', a: 'You will get a budget range within one working day of your request. A detailed, fixed quotation follows a site visit and review of your drawings.' },
   { q: 'Who will I actually deal with?', a: 'One named project lead from survey to handover. They run the site team, send your reports and answer your calls.' },
-  { q: 'Which areas do you cover?', a: 'We are based in Lagos and work across Nigeria. Tell us where your site is and we will confirm the plan for it.' },
+  { q: 'Which areas do you cover?', a: 'We are based in Osogbo, Osun State, and work across Nigeria. Tell us where your site is and we will confirm the plan for it.' },
   { q: 'What happens after handover?', a: 'You receive your documents, warranties and a snag list closed out in writing. If you want, we stay on with planned maintenance and facility management.' },
 ];
 

@@ -32,9 +32,9 @@ export default function Quote({ num = '05' }: { num?: string }) {
           <Reveal><span className="chip">{num ? <b>{num}</b> : <span className="ml-2 h-2 w-2 rounded-full bg-lime" />}What will it cost?</span></Reveal>
           <h2 className="display mt-8 text-[clamp(44px,6.2vw,96px)]"><RiseText text="Get a price" /><br /><span className="text-lime"><RiseText text="in 24 hours." delay={0.15} /></span></h2>
           <Reveal delay={0.2}><p className="mt-6 max-w-[420px] text-[17px] leading-relaxed text-[#c9dbd8]">Four quick questions. A real person reads every request and replies with a budget range by the next working day.</p></Reveal>
-          <div className="mt-12 grid max-w-[520px] grid-cols-2 gap-6 border-t border-[#1d5e61] pt-6">
-            <div><div className="kicker text-[#8fb2ae]">Rather talk?</div><a href={`tel:${SITE.phone.replace(/\s/g, '')}`} className="mt-2 block text-[18px]">{SITE.phone}</a></div>
-            <div><div className="kicker text-[#8fb2ae]">Or write</div><a href={`mailto:${SITE.email}`} className="mt-2 block text-[18px]">{SITE.email}</a></div>
+          <div className="mt-12 grid max-w-[560px] gap-6 sm:grid-cols-2 border-t border-[#1d5e61] pt-6">
+            <div><div className="kicker text-[#8fb2ae]">Rather talk?</div><a href={`tel:${SITE.tel}`} className="mt-2 block text-[18px]">{SITE.phone}</a></div>
+            <div><div className="kicker text-[#8fb2ae]">Or write</div><a href={`mailto:${SITE.email}`} className="mt-2 block text-[16px]">{SITE.email.split('@')[0]}<wbr />@{SITE.email.split('@')[1]}</a></div>
           </div>
         </div>
 

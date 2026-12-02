@@ -30,7 +30,7 @@ export default function Nav() {
           {LINKS.map((l) => (<a key={l.href} href={l.href.replace('/', '')} className="ulink">{l.label}</a>))}
         </nav>
         <div className="hidden md:flex items-center gap-5">
-          <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 text-[14px] text-char"><Phone size={15} className="text-teal" />{SITE.phone}</a>
+          <a href={`tel:${SITE.tel}`} className="flex items-center gap-2 text-[14px] text-char"><Phone size={15} className="text-teal" />{SITE.phone}</a>
           <a href="#quote" className="btn btn-lime !py-[10px]">Request a quote <span className="ico !w-6 !h-6"><ArrowUpRight size={14} /></span></a>
         </div>
         <button className="md:hidden p-2 -mr-2" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>

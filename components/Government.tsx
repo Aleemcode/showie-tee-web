@@ -11,7 +11,7 @@ const TIERS = [
   { i: MapPinned, t: 'Local government', d: 'Council projects: markets, feeder roads, culverts, boreholes and community buildings.' },
 ];
 const PROOF = [
-  { i: FileText, t: 'Procurement-ready', d: 'CAC-registered company with full corporate documents on request.' },
+  { i: FileText, t: 'Procurement-ready', d: 'CAC-registered (RC 1865472), with full corporate documents on request.' },
   { i: ClipboardCheck, t: 'Reporting you can audit', d: 'Fortnightly written reports with photos, progress and spend against budget.' },
   { i: ShieldCheck, t: 'Documented safety', d: 'A written safety plan from day one, with PPE enforced on every site.' },
   { i: Users, t: 'Local people, local supply', d: 'We hire and buy locally wherever the project allows.' },
