@@ -45,7 +45,7 @@ export default function GovB() {
 
           <div className="mt-4 grid overflow-hidden rounded-2xl bg-teal text-white lg:grid-cols-[1.1fr_1fr]">
             <div className="relative min-h-[280px]">
-              <img src="/media/government.jpg" alt="Engineer and official reviewing drawings at a public school (illustrative)" className="absolute inset-0 h-full w-full object-cover" />
+              <img src="/media/government.jpg" alt="Two men walking towards a newly completed public school, seen from behind at a distance (illustrative)" className="absolute inset-0 h-full w-full object-cover" />
               <span className="kicker absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-deep/80 px-4 py-2 backdrop-blur"><HardHat size={14} className="text-lime" />Handover walk-through</span>
             </div>
             <div className="p-[clamp(24px,3.4vw,48px)]">
