@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from 'motion/react';
+import { motion, useMotionValue } from 'motion/react';
 import { ArrowLeft, ArrowRight, MousePointer2, Hand } from 'lucide-react';
+
+const NAV_H = 68;
 
 export type HItem = { c: string; t: string; m: string; img: string };
 
@@ -26,42 +28,62 @@ function scrollWin(y: number, immediate = false) {
   else window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' });
 }
 
-export default function HScroll({ items, cats, theme = 'dark', note }: { items: HItem[]; cats: string[]; theme?: 'dark' | 'light'; note?: string }) {
+export default function HScroll({ items, cats, theme = 'dark', note, head }: { items: HItem[]; cats: string[]; theme?: 'dark' | 'light'; note?: string; head?: React.ReactNode }) {
   const desktop = useDesktop();
   const [cat, setCat] = useState('All');
   const list = items.filter((i) => cat === 'All' || i.c === cat);
   const pin = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
-  const distMV = useMotionValue(0);
+  const headRef = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState(NAV_H);
+  const x = useMotionValue(0);
   const [prog, setProg] = useState(0);
   const dark = theme === 'dark';
 
-  // measure how far the row has to travel
+  // Measure how far the row has to travel, and where the gallery should pin.
+  // The pinned area is only as tall as its content, so no spare screen height opens up above the filters.
   useEffect(() => {
     const t = track.current;
     if (!t) return;
     const measure = () => {
-      const d = desktop ? Math.max(0, t.scrollWidth - window.innerWidth) : 0;
-      setDist(d);
-      distMV.set(d);
+      setDist(desktop ? Math.max(0, t.scrollWidth - window.innerWidth) : 0);
+      if (!desktop || !stage.current) return;
+      const vh = window.innerHeight;
+      const headH = headRef.current?.offsetHeight ?? 0;
+      const h = stage.current.offsetHeight - headH;
+      const spare = vh - NAV_H - headH - h;
+      // Tall screens keep the whole heading in view while pinned; shorter ones tuck it fully behind the nav.
+      setTop(spare >= 48 ? NAV_H + spare / 2 : Math.max(NAV_H + 8, Math.min(NAV_H + 32, vh - h - 16)) - headH);
     };
     measure();
     const ro = new ResizeObserver(measure);
-    ro.observe(t);
+    [t, stage.current, headRef.current].forEach((el) => el && ro.observe(el));
     window.addEventListener('resize', measure);
     return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
-  }, [desktop, cat, distMV]);
+  }, [desktop, cat]);
 
-  const { scrollYProgress } = useScroll({ target: pin, offset: ['start start', 'end end'] });
-  const x = useTransform([scrollYProgress, distMV] as never, ([p, d]: [number, number]) => -p * d);
-  useMotionValueEvent(scrollYProgress, 'change', (v) => { if (desktop) setProg(v); });
+  // page scroll drives the row sideways while pinned
+  useEffect(() => {
+    if (!desktop) return;
+    const update = () => {
+      if (!pin.current) return;
+      const travelled = Math.min(dist, Math.max(0, top - pin.current.getBoundingClientRect().top));
+      x.set(-travelled);
+      setProg(dist ? travelled / dist : 0);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [desktop, dist, top, x]);
 
   const step = () => {
     const card = track.current?.querySelector('article') as HTMLElement | null;
     return card ? card.offsetWidth + 20 : 400;
   };
-  const pinTop = () => (pin.current ? pin.current.getBoundingClientRect().top + window.scrollY : 0);
+  // page position at which the gallery starts to pin
+  const pinTop = () => (pin.current ? pin.current.getBoundingClientRect().top + window.scrollY - top : 0);
 
   const nudge = (dir: number) => {
     if (desktop) {
@@ -141,10 +163,13 @@ export default function HScroll({ items, cats, theme = 'dark', note }: { items: 
     </div>
   );
 
+  const heading = head && <div ref={headRef} className={`wrap pb-12 ${desktop ? '-mb-8' : ''}`}>{head}</div>;
+
   if (desktop) {
     return (
-      <div ref={pin} className="relative" style={{ height: `calc(100vh + ${dist}px)` }}>
-        <div className="sticky top-0 flex h-screen flex-col justify-center gap-8 overflow-hidden pt-[68px]">
+      <div ref={pin} className="relative">
+        <div ref={stage} className="sticky flex flex-col gap-8 overflow-x-clip" style={{ top }}>
+          {heading}
           {controls}
           <motion.div ref={track} style={{ x }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
             className="flex w-max cursor-grab gap-5 pl-[max(16px,calc((100vw-1440px)/2+48px))] pr-[max(16px,calc((100vw-1440px)/2+48px))] active:cursor-grabbing">
@@ -153,18 +178,22 @@ export default function HScroll({ items, cats, theme = 'dark', note }: { items: 
           {progress}
           {note && <div className={`wrap -mt-4 text-[13px] ${c.meta}`}>{note}</div>}
         </div>
+        <div aria-hidden style={{ height: dist }} />
       </div>
     );
   }
   return (
-    <div className="space-y-8">
-      {controls}
-      <div ref={track} onScroll={onNativeScroll} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-4 px-4 pb-2 [-webkit-overflow-scrolling:touch]">
-        {cards}
-        <div className="w-1 shrink-0" />
+    <>
+      {heading}
+      <div className="space-y-8">
+        {controls}
+        <div ref={track} onScroll={onNativeScroll} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-4 px-4 pb-2 [-webkit-overflow-scrolling:touch]">
+          {cards}
+          <div className="w-1 shrink-0" />
+        </div>
+        {progress}
+        {note && <div className={`wrap -mt-4 text-[13px] ${c.meta}`}>{note}</div>}
       </div>
-      {progress}
-      {note && <div className={`wrap -mt-4 text-[13px] ${c.meta}`}>{note}</div>}
-    </div>
+    </>
   );
 }
