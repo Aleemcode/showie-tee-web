@@ -40,9 +40,13 @@ export default function Quote({ num = '05' }: { num?: string }) {
 
         <Reveal delay={0.1}>
           <div className="relative rounded-2xl bg-white p-[clamp(20px,3vw,36px)] text-char shadow-[0_40px_80px_-40px_rgba(0,0,0,0.5)]">
-            <div className="absolute left-0 top-0 h-[3px] bg-lime transition-all duration-500" style={{ width: `${((step + 1) / 4) * 100}%` }} />
             <div className="kicker flex items-center justify-between text-steel">
-              <span>{step + 1} / 4</span>
+              <div className="flex items-center gap-3">
+                <span className="whitespace-nowrap">{step + 1} / 4</span>
+                <div role="progressbar" aria-label="Quote form progress" aria-valuemin={1} aria-valuemax={4} aria-valuenow={step + 1} aria-valuetext={`Step ${step + 1} of 4`} className="h-1.5 w-24 overflow-hidden rounded-full bg-stone">
+                  <div className="h-full rounded-full bg-lime transition-all duration-500" style={{ width: `${((step + 1) / 4) * 100}%` }} />
+                </div>
+              </div>
               {step > 0 && <button onClick={() => setStep(step - 1)} className="flex items-center gap-1 text-teal"><ArrowLeft size={14} />Back</button>}
             </div>
             <AnimatePresence mode="wait">
